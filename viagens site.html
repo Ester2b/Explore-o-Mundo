@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore o Mundo</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f9fbfd;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(120deg, #00bfff, #00c389);
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.3rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      padding: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .card-content h3 {
+      margin-bottom: 0.5rem;
+      color: #007acc;
+    }
+
+    .card-content p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      color: #555;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background: #00c389;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #0099cc;
+    }
+
+    .detalhes {
+      display: none;
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #eee;
+      background: #f9f9f9;
+      text-align: left;
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    /* Seção Reserva estilo hotel */
+    .reserva {
+      background: #ffffff;
+      padding: 4rem 2rem;
+      text-align: center;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+    }
+
+    .reserva h2 {
+      color: #007acc;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    form {
+      max-width: 650px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      background: #f7fafa;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    form input, form select, form textarea {
+      padding: 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    form textarea {
+      grid-column: span 2;
+      resize: none;
+    }
+
+    form button {
+      grid-column: span 2;
+      padding: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #00c389;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    form button:hover {
+      background: #0099cc;
+    }
+
+    footer {
+      background: #007acc;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+
+    footer p {
+      margin: 0.3rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌍 Explore o Mundo</h1>
+    <p>Descubra destinos incríveis para sua próxima viagem</p>
+  </header>
+
+  <section class="gallery">
+    <div class="card">
+      <img src="alexander-titukh-DDVOg8HPes0-unsplash.jpg" alt="Montanhas Nevadas">
+      <div class="card-content">
+        <h3>Montanhas Nevadas</h3>
+        <p>Um refúgio gelado para quem ama esportes de inverno e paisagens imponentes.  </p>
+        <button class="btn" onclick="toggleDetalhes(this)">Saiba Mais</button>
+      </div>
+      <div class="detalhes">
+        <p>As Montanhas Nevadas oferecem uma experiência única para os amantes de aventuras na neve. 
+        Com trilhas de esqui, cabanas aconchegantes e vistas panorâmicas, é o destino ideal para o inverno dos sonhos.
+    🌨️ Descrição 1  Aventura e Adrenalina
+"As montanhas nevadas são o destino perfeito para quem busca emoção e aventura. Com trilhas de esqui, snowboard e escalada no gelo, você terá a oportunidade de viver experiências únicas em meio a paisagens deslumbrantes e picos cobertos de neve."
+
+🏔️ Descrição 2  Refúgio Romântico
+"Imagine-se em um chalé aconchegante com lareira acesa, rodeado por florestas e picos nevados. As montanhas são o cenário ideal para casais em busca de momentos românticos e inesquecíveis."
+
+❄️ Descrição 3  Contato com a Natureza
+"As montanhas nevadas oferecem uma beleza natural rara: lagos congelados, vales silenciosos e uma fauna adaptada ao inverno rigoroso. É o destino ideal para quem deseja se reconectar com a natureza."
+
+🎿 Descrição 4  Experiência Completa
+"Além da beleza das paisagens, as montanhas oferecem resorts completos com spas, gastronomia típica e atividades para todas as idades. Um equilíbrio perfeito entre aventura e relaxamento."
+
+✨ Descrição 5  O Inverno dos Sonhos
+"Viajar para as montanhas nevadas é como entrar em um cenário de filme. Neve fofa cobrindo as árvores, chalés iluminados, esportes de inverno e vistas panorâmicas que ficam gravadas para sempre na memória."</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="ilia-bronskiy-YaUv7f4d0-U-unsplash.jpg" alt="Trilha nas montanhas">
+      <div class="card-content">
+        <h3>Trilhas e Aventura</h3>
+        <p>Caminhadas inesquecíveis em vales verdes e rios cristalinos.</p>
+        <button class="btn" onclick="toggleDetalhes(this)">Saiba Mais</button>
+      </div>
+      <div class="detalhes">
+        <p>As trilhas atravessam paisagens naturais intocadas, ideais para quem busca tranquilidade ou adrenalina. 
+        Explore montanhas, cachoeiras escondidas e miradouros de tirar o fôlego. Explore a natureza como nunca antes! Nossas trilhas oferecem experiências únicas para todos os níveis de aventureiros, desde caminhadas leves até desafios mais intensos. Caminhe por florestas exuberantes, atravesse riachos cristalinos e descubra mirantes com vistas de tirar o fôlego. Cada trilha é uma oportunidade de se conectar com a natureza, respirar ar puro e se deslumbrar com a fauna e flora locais.
+
+Para os amantes de aventura, também oferecemos atividades complementares, como escaladas, rapel e passeios de bicicleta em trilhas especiais. Prepare-se para viver momentos de emoção, superação e contemplação, enquanto descobre paisagens escondidas e segredos naturais que só quem explora a trilha a pé pode conhecer. </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="peter-thomas-zgOgvGI3i9M-unsplash.jpg" alt="Praia paradisíaca">
+      <div class="card-content">
+        <h3>Praias Tropicais</h3>
+        <p>Águas transparentes e areia dourada em cenários inesquecíveis.</p>
+        <button class="btn" onclick="toggleDetalhes(this)">Saiba Mais</button>
+      </div>
+      <div class="detalhes">
+        <p>As praias tropicais oferecem sol o ano todo, resorts luxuosos e atividades aquáticas como mergulho e passeios de barco. 
+        Um paraíso perfeito para descanso e diversão.
+    Imagine areias brancas e finas, banhadas por águas cristalinas em tons de azul e verde, sob o calor suave do sol tropical. Nossas praias são o destino ideal para quem busca relaxamento e contato direto com a natureza. Caminhe pela orla, sinta a brisa do mar e ouça o som das ondas enquanto se deixa envolver por um cenário paradisíaco.
+
+Para os aventureiros, as águas convidam para mergulhos, snorkel entre recifes de corais e esportes aquáticos emocionantes. Já para quem prefere tranquilidade, redes à sombra de coqueiros e bares de praia charmosos garantem momentos de puro descanso. Cada praia oferece um refúgio único, perfeito para renovar as energias, contemplar o pôr do sol e criar lembranças inesquecíveis. </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reserva">
+    <h2>Reserve sua Viagem</h2>
+    <form id="reservaForm">
+      <input type="text" placeholder="Seu Nome" required>
+      <input type="email" placeholder="Seu E-mail" required>
+      <input type="tel" placeholder="Telefone" required>
+      <select required>
+        <option value="">Escolha o destino</option>
+        <option>Montanhas Nevadas</option>
+        <option>Trilhas e Aventura</option>
+        <option>Praias Tropicais</option>
+      </select>
+      <input type="date" required>
+      <input type="date" required>
+      <textarea rows="4" placeholder="Mensagem ou preferências"></textarea>
+      <button type="submit">Enviar Reserva</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>📞 Telefone: (11) 3456-7890</p>
+    <p>📧 E-mail: contato@exploreomundo.com</p>
+    <p>&copy; 2025 Explore o Mundo - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    function toggleDetalhes(button) {
+      const detalhes = button.parentElement.nextElementSibling;
+      detalhes.style.display = detalhes.style.display === "block" ? "none" : "block";
+    }
+
+    // Confete ao enviar a reserva
+    document.getElementById("reservaForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+      alert("🎉 Sua reserva foi enviada com sucesso! Obrigado por escolher a Explore o Mundo.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
